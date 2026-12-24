@@ -22,14 +22,52 @@ if(document.getElementById('pendule')){
  const by=id=>document.getElementById(id), planet=by('planet'),len=by('length'),toggle=by('swing');
  let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,phase=0,stamp=0,period=2;
  function position(){by('rod').setAttribute('transform','rotate('+(10*Math.cos(phase))+' 200 25)')}
+ const panel=document.querySelector('#pendule > div');
+ const chart=document.createElement('div');
+ panel.append(chart);
  function update(){
   const L=Number(len.value);
   period=2*Math.PI*Math.sqrt(L/Number(planet.value));
   by('thread').setAttribute('y2',25+94*L);by('mass').setAttribute('cy',25+94*L);
   by('meters').textContent=L.toFixed(2).replace('.',',')+' m';by('period').textContent=period.toFixed(2).replace('.',',')+' s';
+  chart.innerHTML='<small>Période pour '+by('meters').textContent+'</small>';
+  for(const opt of planet.options){
+   const seconds=2*Math.PI*Math.sqrt(L/Number(opt.value));
+   const row=document.createElement('div');
+   row.className='compare';
+   row.innerHTML='<span>'+opt.text+'</span><i style="width:'+seconds/7*100+'%;opacity:'+(opt.selected?1:.45)+'"></i><strong>'+seconds.toFixed(2).replace('.',',')+' s</strong>';
+   chart.append(row);
+  }
   position();
  }
  function tick(now){if(!running)return;if(stamp)phase+=Math.min(now-stamp,100)*.002*Math.PI/period;stamp=now;position();requestAnimationFrame(tick)}
  toggle.onclick=()=>{running=!running;toggle.textContent=running?'Pause':'Animer';stamp=0;if(running)requestAnimationFrame(tick)};
  toggle.textContent=running?'Pause':'Animer';planet.onchange=len.oninput=update;update();if(running)requestAnimationFrame(tick);
+}
+
+function controls(anchor,fields,refresh){
+ const query=new URLSearchParams(location.search);
+ const defaults=fields.map(field=>field.value);
+ for(const field of fields){
+  const value=query.get(field.id);
+  if(value!==null && (field.options ? [...field.options].some(o=>o.value===value) : Number(value)>=Number(field.min)&&Number(value)<=Number(field.max)))field.value=value;
+ }
+ refresh();
+ const actions=document.createElement('div');
+ actions.className='actions';
+ actions.innerHTML='<button>Réinitialiser</button><button aria-live="polite">Copier le lien</button>';
+ fields[0].closest('figure').append(actions);
+ const [reset,share]=actions.children;
+ reset.onclick=()=>{fields.forEach((f,i)=>f.value=defaults[i]);refresh()};
+ share.onclick=async()=>{
+  const link=new URL(location.pathname,location.origin);
+  link.hash=anchor;
+  for(const f of fields)link.searchParams.set(f.id,f.value);
+  try{await navigator.clipboard.writeText(link.href);share.textContent='Lien copié';setTimeout(()=>share.textContent='Copier le lien',1800)}
+  catch{prompt('Copie ce lien pour retrouver tes réglages',link.href)}
+ };
+}
+if(document.getElementById('pendule')){
+ controls('experience',[mode],()=>{t=0;change()});
+ controls('pendule',[document.getElementById('planet'),document.getElementById('length')],()=>document.getElementById('length').oninput());
 }
