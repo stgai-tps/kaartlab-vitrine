@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://kaartlab.org/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://kaartlab.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://kaartlab.org/en/"/></url>
+  <url><loc>https://kaartlab.org/en/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://kaartlab.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://kaartlab.org/en/"/></url>
+  <url><loc>https://kaartlab.org/animagen/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://kaartlab.org/animagen/"/><xhtml:link rel="alternate" hreflang="en" href="https://kaartlab.org/en/animagen/"/></url>
+  <url><loc>https://kaartlab.org/en/animagen/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://kaartlab.org/animagen/"/><xhtml:link rel="alternate" hreflang="en" href="https://kaartlab.org/en/animagen/"/></url>
+  <url><loc>https://kaartlab.org/mentions-legales.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://kaartlab.org/mentions-legales.html"/><xhtml:link rel="alternate" hreflang="en" href="https://kaartlab.org/en/legal-notice.html"/></url>
+  <url><loc>https://kaartlab.org/en/legal-notice.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://kaartlab.org/mentions-legales.html"/><xhtml:link rel="alternate" hreflang="en" href="https://kaartlab.org/en/legal-notice.html"/></url>
+  <url><loc>https://kaartlab.org/confidentialite.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://kaartlab.org/confidentialite.html"/><xhtml:link rel="alternate" hreflang="en" href="https://kaartlab.org/en/privacy.html"/></url>
+  <url><loc>https://kaartlab.org/en/privacy.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://kaartlab.org/confidentialite.html"/><xhtml:link rel="alternate" hreflang="en" href="https://kaartlab.org/en/privacy.html"/></url>
+</urlset>

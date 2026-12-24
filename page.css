@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+body{margin:0;background:#10263b;color:#f8f4eb;font:17px/1.65 'Segoe UI',sans-serif;overflow-wrap:anywhere}
+a{color:#bbd9ff;text-underline-offset:4px}
+a:focus-visible,.table:focus-visible{outline:3px solid #85baff;outline-offset:5px}
+header,main,footer{width:min(89%,860px);margin:auto}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:24px 0;font-size:15px}
+header{border-bottom:1px solid #39536d}footer{border-top:1px solid #39536d;margin-top:60px}
+header img{display:block;width:200px;max-width:55vw;height:auto}
+.langs{font:13px/1.6 Consolas,monospace;letter-spacing:.1em;border:1px solid #39536d;border-radius:20px;padding:3px 12px;white-space:nowrap}
+.legal{display:flex;flex-wrap:wrap;gap:6px 20px}
+h1{font-size:clamp(34px,6vw,56px);font-weight:500;line-height:1.08;letter-spacing:-.04em;margin:48px 0 16px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:500;line-height:1.2;margin:44px 0 12px}
+p,li{color:#d3e0ec}
+.maj{font-size:14px;color:#b1cef3}
+.encadre{border:1px solid #39536d;border-radius:12px;padding:4px 20px;background:#19364f}
+.todo{background:#ffd479;color:#10263b;font-weight:700;border-radius:4px;padding:0 5px}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px;line-height:1.5;overflow-wrap:normal}
+th,td{border:1px solid #39536d;padding:9px 11px;text-align:left;vertical-align:top;color:#d3e0ec}
+th{color:#fff;background:#19364f}
+code{font-family:Consolas,monospace;font-size:.95em;color:#ffd479}

@@ -1,3 +1,4 @@
+const en=document.documentElement.lang==='en',tr=(fr,e)=>en?e:fr,dec=s=>en?s:s.replace('.',',');
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 const mode=document.querySelector('#mode'),btn=document.querySelector('#pause');
 let play=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0;
@@ -15,9 +16,9 @@ function draw(){
  for(let k=0;k<=n;k++){ctx.fillStyle='#9fc6ff';ctx.beginPath();ctx.arc(x(k/n),h/2,5,0,2*Math.PI);ctx.fill()}
 }
 function frame(now){if(play){if(last)t+=Math.min(now-last,50)*.0015;last=now;draw();requestAnimationFrame(frame)}}
-function change(){const n=Number(mode.value);document.querySelector('#value').textContent='n = '+n;document.querySelector('#desc').textContent=(n+1)+' nœuds fixes, extrémités comprises. Les traits bleus montrent les positions possibles de la corde.';draw()}
-btn.onclick=()=>{play=!play;btn.textContent=play?'Pause':'Animer';last=0;if(play)requestAnimationFrame(frame)};
-btn.textContent=play?'Pause':'Animer';mode.oninput=change;window.addEventListener('resize',draw);change();if(play)requestAnimationFrame(frame);
+function change(){const n=Number(mode.value);document.querySelector('#value').textContent='n = '+n;document.querySelector('#desc').textContent=(n+1)+tr(' nœuds fixes, extrémités comprises. Les traits bleus montrent les positions possibles de la corde.',' fixed nodes, ends included. The blue lines show the possible positions of the string.');draw()}
+btn.onclick=()=>{play=!play;btn.textContent=play?'Pause':tr('Animer','Play');last=0;if(play)requestAnimationFrame(frame)};
+btn.textContent=play?'Pause':tr('Animer','Play');mode.oninput=change;window.addEventListener('resize',draw);change();if(play)requestAnimationFrame(frame);
 if(document.getElementById('pendule')){
  const by=id=>document.getElementById(id), planet=by('planet'),len=by('length'),toggle=by('swing');
  let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,phase=0,stamp=0,period=2;
@@ -29,20 +30,20 @@ if(document.getElementById('pendule')){
   const L=Number(len.value);
   period=2*Math.PI*Math.sqrt(L/Number(planet.value));
   by('thread').setAttribute('y2',25+94*L);by('mass').setAttribute('cy',25+94*L);
-  by('meters').textContent=L.toFixed(2).replace('.',',')+' m';by('period').textContent=period.toFixed(2).replace('.',',')+' s';
-  chart.innerHTML='<small>Période pour '+by('meters').textContent+'</small>';
+  by('meters').textContent=dec(L.toFixed(2))+' m';by('period').textContent=dec(period.toFixed(2))+' s';
+  chart.innerHTML='<small>'+tr('Période pour ','Period for ')+by('meters').textContent+'</small>';
   for(const opt of planet.options){
    const seconds=2*Math.PI*Math.sqrt(L/Number(opt.value));
    const row=document.createElement('div');
    row.className='compare';
-   row.innerHTML='<span>'+opt.text+'</span><i style="width:'+seconds/7*100+'%;opacity:'+(opt.selected?1:.45)+'"></i><strong>'+seconds.toFixed(2).replace('.',',')+' s</strong>';
+   row.innerHTML='<span>'+opt.text+'</span><i style="width:'+seconds/7*100+'%;opacity:'+(opt.selected?1:.45)+'"></i><strong>'+dec(seconds.toFixed(2))+' s</strong>';
    chart.append(row);
   }
   position();
  }
  function tick(now){if(!running)return;if(stamp)phase+=Math.min(now-stamp,100)*.002*Math.PI/period;stamp=now;position();requestAnimationFrame(tick)}
- toggle.onclick=()=>{running=!running;toggle.textContent=running?'Pause':'Animer';stamp=0;if(running)requestAnimationFrame(tick)};
- toggle.textContent=running?'Pause':'Animer';planet.onchange=len.oninput=update;update();if(running)requestAnimationFrame(tick);
+ toggle.onclick=()=>{running=!running;toggle.textContent=running?'Pause':tr('Animer','Play');stamp=0;if(running)requestAnimationFrame(tick)};
+ toggle.textContent=running?'Pause':tr('Animer','Play');planet.onchange=len.oninput=update;update();if(running)requestAnimationFrame(tick);
 }
 
 function controls(anchor,fields,refresh){
@@ -55,7 +56,7 @@ function controls(anchor,fields,refresh){
  refresh();
  const actions=document.createElement('div');
  actions.className='actions';
- actions.innerHTML='<button>Réinitialiser</button><button aria-live="polite">Copier le lien</button>';
+ actions.innerHTML='<button>'+tr('Réinitialiser','Reset')+'</button><button aria-live="polite">'+tr('Copier le lien','Copy link')+'</button>';
  fields[0].closest('figure').append(actions);
  const [reset,share]=actions.children;
  reset.onclick=()=>{fields.forEach((f,i)=>f.value=defaults[i]);refresh()};
@@ -63,8 +64,8 @@ function controls(anchor,fields,refresh){
   const link=new URL(location.pathname,location.origin);
   link.hash=anchor;
   for(const f of fields)link.searchParams.set(f.id,f.value);
-  try{await navigator.clipboard.writeText(link.href);share.textContent='Lien copié';setTimeout(()=>share.textContent='Copier le lien',1800)}
-  catch{prompt('Copie ce lien pour retrouver tes réglages',link.href)}
+  try{await navigator.clipboard.writeText(link.href);share.textContent=tr('Lien copié','Link copied');setTimeout(()=>share.textContent=tr('Copier le lien','Copy link'),1800)}
+  catch{prompt(tr('Copie ce lien pour retrouver tes réglages','Copy this link to get your settings back'),link.href)}
  };
 }
 if(document.getElementById('pendule')){
