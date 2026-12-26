@@ -113,6 +113,28 @@ dialog::backdrop{background:#061019d9}
 dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:82vh;border-radius:8px}
 dialog .row{padding:12px 4px 0;font-size:15px;flex-wrap:nowrap}
 
+/* ---------- Extrait d'un épisode : la vidéo à gauche, le texte à droite ---------- */
+.film{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 40px;align-items:center;margin:44px 0 40px;padding:22px;border-radius:18px;background:var(--nuit);color:var(--ivoire)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#0d1626}
+.light .film p{margin:12px 0 0;color:var(--brume)}
+.light .film .repere{margin-bottom:12px;color:#b1cef3}
+.light .film .note{font-size:14px;color:#a9bfd4}
+.light .film :focus-visible{outline-color:#85baff}
+.mosaique{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:44px 0 36px}
+.mosaique img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;border:1px solid var(--filet)}
+.mosaique img:first-child{grid-row:span 2}
+.faits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.faits p{margin:10px 0 0}
+.chaine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 6%;align-items:center}
+.chaine>img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.chaine .chapeau{margin-top:18px}
+.rubriques{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px;margin:32px 0 34px;padding:0;list-style:none}
+.rubriques li{padding-top:16px;border-top:1px solid var(--filet-clair)}
+.rubriques p{margin:8px 0 0}
+@media(max-width:850px){.faits,.chaine{grid-template-columns:minmax(0,1fr)}.chaine>img{max-width:200px}}
+@media(max-width:620px){.mosaique,.rubriques{grid-template-columns:minmax(0,1fr)}.mosaique img:first-child{grid-row:auto}}
+@media(max-width:900px){.film{grid-template-columns:minmax(0,1fr);padding:14px 14px 20px}.film figcaption{padding:0 6px}}
+
 /* ---------- Expériences interactives ---------- */
 canvas{display:block;width:100%;height:clamp(230px,25vw,370px);margin-top:14px}
 .scene{display:block;width:100%;height:auto}
@@ -173,6 +195,52 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
 th,td{border:1px solid var(--filet);padding:10px 12px;text-align:left;vertical-align:top;color:#d3e0ec}
 th{color:#fff;background:var(--nuit-2)}
 code{font:.95em var(--mono);color:#ffd479;overflow-wrap:anywhere}
+
+/* ---------- Publications : cartes, articles, vidéos et photos (pages écrites par AnimaGen, « Mon site ») ---------- */
+.annonce{width:min(89%,1260px);margin:18px auto 0;padding:12px 18px;border:1px solid var(--bleu-vif);border-radius:12px;background:var(--nuit-2);color:var(--ivoire);max-width:none}
+.pub .vue{aspect-ratio:16/9}
+.pub .vue img{width:100%;height:100%;object-fit:cover}
+.pub .sans-image{display:grid;place-items:center;height:100%;font-size:64px;background:linear-gradient(140deg,var(--nuit-2),#28507a)}
+.pub .repere{margin:18px 0 0;font-size:12px}
+.pub h3{margin:6px 0 8px;font-size:23px}
+.pub h3 a{text-decoration:none}
+.pub h3 a:hover{text-decoration:underline}
+.liste input{position:absolute;opacity:0}
+.liste label{display:inline-flex;align-items:center;min-height:44px;margin:30px 8px 0 0;padding:6px 18px;border:1px solid var(--bord);border-radius:32px;font-size:15px;cursor:pointer}
+.liste input:checked+label{background:var(--ivoire);color:var(--nuit)}
+.liste input:focus-visible+label{outline:3px solid #85baff;outline-offset:3px}
+#g-article:checked~.cartes .pub:not([data-type=article]),#g-video:checked~.cartes .pub:not([data-type=video]),#g-photos:checked~.cartes .pub:not([data-type=photos]){display:none}
+.liste h1{font-size:clamp(40px,4.6vw,68px)}
+.article{width:min(89%,820px);margin-inline:auto;padding:44px 0 72px}
+.article h1{font-size:clamp(34px,4.6vw,58px);line-height:1.08}
+.article .signature{margin:18px 0 0;font-size:15px;color:#b1cef3}
+.article .chapeau{margin:22px 0 30px;max-width:none;color:var(--ivoire)}
+.article .choix{margin:26px 0}
+.article>details{margin-top:40px}
+.texte{font-size:18px;line-height:1.7}
+.texte p,.texte li{max-width:none;color:#dbe6f0}
+.texte li{margin-bottom:6px}
+.texte h2{font-size:clamp(25px,2.6vw,33px);line-height:1.2;letter-spacing:-.02em;margin:46px 0 14px}
+.texte h3{font-size:22px;margin:32px 0 10px}
+.texte a,.sommaire a{color:var(--lien)}
+.texte figure,.photos figure{margin:32px 0}
+.texte figure img,.photos img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;border-radius:12px}
+figcaption{color:var(--brume)}
+.texte figcaption,.photos figcaption{margin-top:10px;font-size:15px;text-align:center}
+.texte blockquote{margin:26px 0;padding:4px 0 4px 20px;border-left:3px solid var(--bleu-vif)}
+.texte pre,.article pre{overflow-x:auto;padding:16px 18px;border-radius:12px;background:#0b1c2c;font-size:15px;line-height:1.55}
+.texte pre code,.article pre code{color:#dbe6f0;overflow-wrap:normal}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 0}
+.sommaire{margin:0 0 34px;padding:18px 24px;border:1px solid var(--filet);border-radius:14px;background:var(--nuit-2)}
+.sommaire ol{margin:8px 0 0;padding-left:22px}
+.lecteur{display:block;width:100%;height:auto;border-radius:14px;background:#0b1c2c}
+.lecteur.haute{width:auto;max-width:100%;max-height:78vh;margin-inline:auto}
+.affiche{position:relative;display:block;border-radius:14px;overflow:hidden}
+.affiche img{display:block;width:100%;height:auto}
+.affiche span{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:84px;height:84px;padding-left:6px;border-radius:50%;background:#10263be0;color:var(--ivoire);font-size:32px}
+.affiche:hover span{background:#355574}
+.mots{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 0}
+.mots span{padding:4px 14px;border:1px solid var(--filet);border-radius:20px;font-size:14px}
 
 /* ---------- Tablettes et téléphones ---------- */
 @media(max-width:1000px){
